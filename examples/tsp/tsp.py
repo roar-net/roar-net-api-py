@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import argparse
 import logging
 import math
 import random
@@ -317,7 +318,24 @@ if __name__ == "__main__":
 
     logging.basicConfig(stream=sys.stderr, level="INFO", format="%(levelname)s;%(asctime)s;%(message)s")
 
-    problem = Problem.from_textio(sys.stdin)
+    parser = argparse.ArgumentParser(
+        description="Process data in TSP format from a file or stdin and write to a file or stdout."
+    )
+    parser.add_argument(
+        "-i", "--input",
+        type=argparse.FileType("r", encoding="utf-8"),
+        default=sys.stdin,
+        help="input file (default: stdin)",
+    )
+    parser.add_argument(
+        "-o", "--output",
+        type=argparse.FileType("w", encoding="utf-8"),
+        default=sys.stdout,
+        help="output file (default: stdout)",
+    )
+    args = parser.parse_args()
+
+    problem = Problem.from_textio(args.input)
 
     # Run greedy construction to get an initial solution
     solution = alg.greedy_construction(problem)
@@ -332,5 +350,4 @@ if __name__ == "__main__":
     # solution = alg.first_improvement(problem, solution)
     log.info(f"Objective value after local search: {solution.objective_value()}")
 
-    # Print the final solution to stdout
-    solution.to_textio(sys.stdout)
+    solution.to_textio(args.output)
