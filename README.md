@@ -59,6 +59,7 @@ is the current list of supported algorithms:
 - Greedy construction: `greedy_construction`
 - Random local search: `rls`
 - Simulated annealing: `sa`
+- Iterated local search: `ils`
 
 ## Using
 
