@@ -330,6 +330,7 @@ if __name__ == "__main__":
     # solution = alg.rls(problem, solution, 10.0)
     # solution = alg.best_improvement(problem, solution)
     # solution = alg.first_improvement(problem, solution)
+    # solution = alg.ils(problem, solution, 10.0, local_search=alg.first_improvement)
     log.info(f"Objective value after local search: {solution.objective_value()}")
 
     # Print the final solution to stdout
